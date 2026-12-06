@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GoodTime</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="GoodTime home">
+          <span class="brand-mark" aria-hidden="true">◷</span>
+          <span>GoodTime</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-item active" data-view="today">
+            <span class="nav-icon">▦</span><span>Today</span>
+          </button>
+          <button class="nav-item" data-view="calendar">
+            <span class="nav-icon">□</span><span>Calendar</span>
+          </button>
+          <button class="nav-item" data-view="tasks">
+            <span class="nav-icon">✓</span><span>Tasks</span>
+          </button>
+          <button class="nav-item" data-view="ideas">
+            <span class="nav-icon">♧</span><span>Ideas</span>
+          </button>
+          <button class="nav-item" id="resetNav">
+            <span class="nav-icon">↻</span><span>Reset</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <button class="nav-item">
+            <span class="nav-icon">⚙</span><span>Settings</span>
+          </button>
+          <div class="profile">
+            <span class="avatar">AM</span>
+            <span class="profile-copy"><strong>Alex Morgan</strong><small>Personal account</small></span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Tuesday, November 29</p>
+            <h1>Good morning, Alex</h1>
+          </div>
+          <div class="top-actions">
+            <button class="theme-button" id="themeButton" aria-label="Toggle theme">☼</button>
+            <button class="theme-button" id="notificationButton" aria-label="Enable break notifications">◉</button>
+            <button class="add-task-button" id="openTaskModal"><b>+</b><span>Add task</span></button>
+          </div>
+        </header>
+
+        <div class="dashboard-grid" id="todayView">
+          <section class="schedule-column">
+            <div class="section-heading">
+              <div><p class="section-kicker">YOUR DAY</p><h2>Today's schedule</h2></div>
+              <button class="dots" aria-label="Schedule options">•••</button>
+            </div>
+            <div class="schedule" id="schedule">
+              <article class="time-row">
+                <time>8:00 <span>AM</span></time>
+                <button class="task-card work">
+                  <span class="task-status"></span>
+                  <span class="task-copy"><strong>Deep work session</strong><small><i class="dot work-dot"></i>Work · 8:00 – 10:00 AM</small></span>
+                  <span class="task-duration">2h</span>
+                </button>
+              </article>
+              <article class="time-row">
+                <time>10:30 <span>AM</span></time>
+                <button class="task-card meeting">
+                  <span class="task-status"></span>
+                  <span class="task-copy"><strong>Team standup</strong><small><i class="dot meeting-dot"></i>Meeting · 10:30 – 11:00 AM</small></span>
+                  <span class="task-duration">30m</span>
+                </button>
+              </article>
+              <article class="time-row">
+                <time>12:00 <span>PM</span></time>
+                <button class="task-card break">
+                  <span class="task-status"></span>
+                  <span class="task-copy"><strong>Lunch &amp; a walk</strong><small><i class="dot break-dot"></i>Personal · 12:00 – 1:00 PM</small></span>
+                  <span class="task-duration">1h</span>
+                </button>
+              </article>
+              <article class="time-row">
+                <time>2:00 <span>PM</span></time>
+                <button class="task-card work">
+                  <span class="task-status"></span>
+                  <span class="task-copy"><strong>Project planning</strong><small><i class="dot work-dot"></i>Work · 2:00 – 4:00 PM</small></span>
+                  <span class="task-duration">2h</span>
+                </button>
+              </article>
+              <article class="time-row">
+                <time>5:30 <span>PM</span></time>
+                <button class="task-card social">
+                  <span class="task-status"></span>
+                  <span class="task-copy"><strong>Hang out with friends</strong><small><i class="dot social-dot"></i>Social · 5:30 – 7:00 PM</small></span>
+                  <span class="task-duration">1h 30m</span>
+                </button>
+              </article>
+            </div>
+          </section>
+
+          <aside class="right-column">
+            <section class="balance-card">
+              <div><p class="section-kicker">DAILY BALANCE</p><h3>Good progress</h3></div>
+              <div class="balance-ring"><strong>68%</strong></div>
+              <div class="balance-stats">
+                <div><strong id="completedCount">0</strong><span>completed</span></div>
+                <div><strong>2h</strong><span>focus time</span></div>
+                <div><strong>1h</strong><span>me time</span></div>
+              </div>
+            </section>
+
+            <section class="companion-card">
+              <button class="companion-avatar" id="companionButton" aria-label="Customize your companion"><span class="ears" id="companionFace">•ᴗ•</span><span id="companionName">Pip</span></button>
+              <div class="companion-progress">
+                <div class="companion-heading"><span><small>COMPANION</small><strong>Pip · Level 3</strong></span><b id="xpCount">1,240 XP</b></div>
+                <div class="xp-track"><span id="xpProgress"></span></div>
+                <small id="xpRemaining">260 XP to Level 4</small>
+              </div>
+            </section>
+
+            <section class="ideas-section">
+              <div class="ideas-heading">
+                <div><p class="section-kicker">FOR YOUR FREE TIME</p><h3>A little reset</h3></div>
+                <button class="refresh-button" id="refreshIdeas" aria-label="Refresh ideas">↻</button>
+              </div>
+              <div class="idea-list" id="ideaList">
+                <button class="idea-card" data-idea="Take a 10-minute walk">
+                  <span class="idea-icon walk">↗</span>
+                  <span class="idea-copy"><strong>Take a 10-minute walk</strong><span>Clear your head and stretch</span></span>
+                  <span class="add-idea">+</span>
+                </button>
+                <button class="idea-card" data-idea="Read a chapter">
+                  <span class="idea-icon read">▤</span>
+                  <span class="idea-copy"><strong>Read a chapter</strong><span>Unplug for a quiet moment</span></span>
+                  <span class="add-idea">+</span>
+                </button>
+                <button class="idea-card" data-idea="Tidy one small area">
+                  <span class="idea-icon tidy">⌂</span>
+                  <span class="idea-copy"><strong>Tidy one small area</strong><span>Make tomorrow feel lighter</span></span>
+                  <span class="add-idea">+</span>
+                </button>
+                <button class="idea-card" data-idea="Call a friend">
+                  <span class="idea-icon social">◎</span>
+                  <span class="idea-copy"><strong>Call a friend</strong><span>Make space for connection</span></span>
+                  <span class="add-idea">+</span>
+                </button>
+              </div>
+            </section>
+          </aside>
+        </div>
+
+        <section class="calendar-view" id="calendarView" hidden>
+          <div class="calendar-heading">
+            <div><p class="section-kicker" id="calendarMonthLabel">NOVEMBER 2026</p><h2>Your calendar</h2></div>
+            <div class="calendar-controls"><button id="calendarAddEvent" aria-label="Add calendar event">+</button><button id="previousMonth" aria-label="Previous month">‹</button><button id="nextMonth" aria-label="Next month">›</button></div>
+          </div>
+          <div class="calendar-layout">
+            <div class="calendar-card">
+              <div class="weekdays"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+              <div class="calendar-grid" id="calendarGrid" aria-label="November calendar"></div>
+            </div>
+            <aside class="day-summary">
+              <p class="section-kicker">SELECTED DAY</p>
+              <h3 id="selectedDate">Tuesday, Nov 29</h3>
+              <div class="load-meter"><span>Daily load</span><strong id="loadLabel">Balanced</strong></div>
+              <div class="load-bar"><span id="loadBar"></span></div>
+              <div class="day-events" id="dayEvents">
+                <div><span class="event-dot work-dot"></span><p><strong>Deep work</strong><small>8:00 – 10:00 AM</small></p></div>
+                <div><span class="event-dot meeting-dot"></span><p><strong>Team standup</strong><small>10:30 – 11:00 AM</small></p></div>
+                <div><span class="event-dot social-dot"></span><p><strong>Call a friend</strong><small>4:30 – 5:00 PM</small></p></div>
+                <div><span class="event-dot social-dot"></span><p><strong>Hang out with friends</strong><small>5:30 – 7:00 PM</small></p></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-heading">
+          <div><p class="section-kicker">NEW ITEM</p><h2 id="modalTitle">Add to your day</h2></div>
+          <button class="modal-close" id="closeTaskModal" aria-label="Close">×</button>
+        </div>
+        <form id="taskForm">
+          <label>Task name<input id="taskName" type="text" placeholder="What needs your attention?" required /></label>
+          <div class="form-row">
+            <label>Time<input id="taskTime" type="time" value="16:30" required /></label>
+            <label>Category<select id="taskCategory"><option value="work">Work</option><option value="meeting">Meeting</option><option value="break">Personal</option><option value="social">Social</option></select></label>
+          </div>
+          <label>Duration<select id="taskDuration"><option>30m</option><option>1h</option><option>1h 30m</option><option>2h</option></select></label>
+          <div class="modal-actions"><button class="delete-button" id="deleteTask" type="button" hidden>Delete task</button><button class="submit-button" type="submit">Add task</button></div>
+        </form>
+      </section>
+    </div>
+    <div class="modal-backdrop" id="customizeModal" aria-hidden="true">
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="customizeTitle">
+        <div class="modal-heading">
+          <div><p class="section-kicker">MAKE IT YOURS</p><h2 id="customizeTitle">Customize</h2></div>
+          <button class="modal-close" id="closeCustomizeModal" aria-label="Close">×</button>
+        </div>
+        <div class="modal-backdrop" id="guideModal" aria-hidden="true">
+          <section class="modal guide-modal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+            <div class="modal-heading">
+              <div><p class="section-kicker">FREE-TIME GUIDE</p><h2 id="guideTitle">Activity guide</h2></div>
+              <button class="modal-close" id="closeGuideModal" aria-label="Close">×</button>
+            </div>
+            <ol class="guide-steps" id="guideSteps"></ol>
+            <div class="recipe-details" id="recipeDetails" hidden></div>
+            <button class="submit-button" id="scheduleGuide" type="button">Schedule this activity</button>
+          </section>
+        </div>
+        <div class="modal-backdrop" id="resetModal" aria-hidden="true">
+          <section class="modal reset-modal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+            <div class="modal-heading">
+              <div><p class="section-kicker">YOUR RESET</p><h2 id="resetTitle">Choose a reset</h2></div>
+              <button class="modal-close" id="closeResetModal" aria-label="Close">×</button>
+            </div>
+            <div class="reset-grid">
+              <button class="reset-option" data-reset="Make a 5-minute fruit snack"><span class="reset-icon">◒</span><span><strong>Make a good snack</strong><small>Simple 5-minute recipe</small></span></button>
+              <button class="reset-option" data-reset="Find the most scenic view nearby"><span class="reset-icon">⌁</span><span><strong>Find a scenic view</strong><small>Take in the view nearby</small></span></button>
+              <button class="reset-option" data-reset="Take a 10-minute walk"><span class="reset-icon">↗</span><span><strong>Go for a short walk</strong><small>Move, breathe, and reset</small></span></button>
+              <button class="reset-option" data-reset="Read a chapter"><span class="reset-icon">▤</span><span><strong>Read quietly</strong><small>Unplug for a little while</small></span></button>
+            </div>
+          </section>
+        </div>
+        <div class="modal-backdrop" id="calendarEventModal" aria-hidden="true">
+          <section class="modal" role="dialog" aria-modal="true" aria-labelledby="calendarEventTitle">
+            <div class="modal-heading">
+              <div><p class="section-kicker">CALENDAR EVENT</p><h2 id="calendarEventTitle">Add to your calendar</h2></div>
+              <button class="modal-close" id="closeCalendarEventModal" aria-label="Close">×</button>
+            </div>
+            <form id="calendarEventForm">
+              <label>Event name<input id="calendarEventName" type="text" placeholder="What are you planning?" required /></label>
+              <div class="form-row">
+                <label>Date<input id="calendarEventDate" type="date" value="2026-11-29" required /></label>
+                <label>Time<input id="calendarEventTime" type="time" value="16:30" required /></label>
+              </div>
+              <label>Category<select id="calendarEventCategory"><option value="work">Work</option><option value="meeting">Meeting</option><option value="break">Personal</option><option value="social">Social</option></select></label>
+              <button class="submit-button" type="submit">Add event</button>
+            </form>
+          </section>
+        </div>
+        <div class="custom-section"><strong>Theme</strong><div class="theme-options"><button class="theme-option" data-theme="light">Light</button><button class="theme-option" data-theme="dark">Dark</button><button class="theme-option" data-theme="sage">Sage</button></div></div>
+        <div class="custom-section"><strong>Companion</strong><div class="companion-options">
+          <button class="companion-option selected" data-name="Pip" data-face="•ᴗ•"><span>•ᴗ•</span><b>Pip</b></button>
+          <button class="companion-option" data-name="Mochi" data-face="=ᴥ="><span>=ᴥ=</span><b>Mochi</b></button>
+          <button class="companion-option" data-name="Sprout" data-face="^•^"><span>^•^</span><b>Sprout</b></button>
+        </div></div>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
